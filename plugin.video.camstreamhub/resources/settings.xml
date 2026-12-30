@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="2">
+  <section id="streamhub">
+    <category id="services" label="My services">
+      <group id="services_group" label="Show these services">
+        <setting id="show_crave" type="boolean" label="Crave" default="true"/>
+        <setting id="show_netflix" type="boolean" label="Netflix" default="true"/>
+        <setting id="show_paramount" type="boolean" label="Paramount+" default="true"/>
+        <setting id="show_disney" type="boolean" label="Disney+" default="true"/>
+        <setting id="show_prime" type="boolean" label="Prime Video" default="true"/>
+      </group>
+      <group id="playback_group" label="Playback handoff">
+        <setting id="prefer_android_app" type="boolean" label="Prefer the Android TV app over the Kodi add-on (Android only)" default="false"/>
+      </group>
+    </category>
+    <category id="discovery" label="Poster rows &amp; search">
+      <group id="tmdb_group" label="TMDB (free)">
+        <setting id="tmdb_api_key" type="string" label="TMDB API key (free from themoviedb.org/settings/api)" default=""/>
+        <setting id="watch_region" type="string" label="Watch region (country code)" default="CA"/>
+      </group>
+    </category>
+  </section>
+</settings>
