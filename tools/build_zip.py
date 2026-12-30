@@ -6,6 +6,7 @@ Requires Pillow:  pip install pillow
 Usage:            python3 tools/build_zip.py
 """
 import os
+import re
 import zipfile
 
 from PIL import Image, ImageDraw, ImageFont
@@ -51,7 +52,9 @@ def make_art():
 
 def main():
     make_art()
-    out = os.path.join(ROOT, 'plugin.video.camstreamhub-0.2.0.zip')
+    with open(os.path.join(ADDON, 'addon.xml'), encoding='utf-8') as f:
+        version = re.search(r'<addon[^>]*\bversion="([^"]+)"', f.read()).group(1)
+    out = os.path.join(ROOT, 'plugin.video.camstreamhub-%s.zip' % version)
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         for dirpath, _dirs, files in os.walk(ADDON):
             for name in files:

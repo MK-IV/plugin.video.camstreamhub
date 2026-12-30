@@ -1,4 +1,4 @@
-# Stream Hub — All My Services (Kodi add-on v0.2.0)
+# Stream Hub — All My Services (Kodi add-on v0.3.0)
 
 One Netflix-style home screen for your own subscriptions: **Netflix, Paramount+,
 Disney+ and Prime Video** (Canada).
@@ -23,7 +23,7 @@ Stream Hub never asks for, sees, or stores any streaming password.
 
 1. In Kodi: **Settings → System → Add-ons → Unknown sources = ON**
 2. **Add-ons → Install from zip file** → pick
-   `plugin.video.camstreamhub-0.2.0.zip`
+   `plugin.video.camstreamhub-0.3.0.zip`
 3. Open **Video add-ons → Stream Hub — All My Services**
 
 ## One-time setup for poster rows + unified search (2 minutes)
@@ -55,7 +55,7 @@ Your Netflix/Disney+/Prime may be billed through TELUS Stream+ — that
 doesn't matter, you sign in with the same accounts. Paramount+ Basic with
 Ads is included in the Canadian availability matching.
 
-## Known limits of v0.2.0
+## Known limits of v0.3.0
 
 - Tapping Watch opens the service; you search the title there. Deep-linking
   straight to a title inside each third-party add-on needs per-add-on URL
@@ -71,6 +71,22 @@ Ads is included in the Canadian availability matching.
 - Any error you hit, with the exact message
 
 Then v0.2 can add direct title deep-links and tune the rows.
+
+## Auto-update
+
+Stream Hub checks the version in `addon.xml` on GitHub
+(MK-IV/plugin.video.camstreamhub, main branch) at Kodi startup and when
+you open the add-on, at most twice a day. If GitHub's version is greater
+than the installed version, it prompts **Install now / Later**; installing
+downloads the repo archive, verifies it is this add-on at that version,
+and extracts it over the installed copy, keeping your settings, My List
+and artwork. Restart Kodi after updating. There's also a manual
+**Check for updates** item on the home screen, and the automatic check
+can be turned off in Settings.
+
+⚠️ The GitHub repo must be **public** for this to work — Kodi has no
+GitHub login, so a private repo is invisible to the checker and it will
+quietly do nothing.
 
 ## Building the zip from source
 

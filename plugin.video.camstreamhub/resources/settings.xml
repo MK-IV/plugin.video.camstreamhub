@@ -9,6 +9,7 @@
         <setting id="show_prime" type="boolean" label="Prime Video" default="true"/>
       </group>
       <group id="playback_group" label="Playback handoff">
+        <setting id="auto_update_check" type="boolean" label="Check GitHub for updates (prompt if newer)" default="true"/>
         <setting id="prefer_android_app" type="boolean" label="Prefer the Android TV app over the Kodi add-on (Android only)" default="false"/>
       </group>
     </category>

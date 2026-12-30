@@ -31,6 +31,8 @@ import xbmcgui
 import xbmcplugin
 import xbmcvfs
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'resources', 'lib'))
+
 ADDON = xbmcaddon.Addon()
 ADDON_ID = ADDON.getAddonInfo('id')
 HANDLE = int(sys.argv[1]) if len(sys.argv) > 1 else -1
@@ -320,6 +322,11 @@ def open_service(service_key):
 
 # ------------------------------------------------------------------ views
 def view_root():
+    try:
+        import updater
+        updater.check_for_update()
+    except Exception as exc:
+        log('update check skipped: %s' % exc)
     keys = enabled_services()
     if not tmdb_key():
         add_folder('[B]Set up poster rows & unified search (free TMDB key)[/B]',
@@ -342,6 +349,7 @@ def view_root():
         add_folder('%s  [COLOR grey](%s)[/COLOR]' % (svc['name'], status),
                    build_url(action='service', service=key),
                    'Browse %s titles and open %s.' % (svc['name'], svc['name']))
+    add_folder('Check for updates', build_url(action='update_check'))
     add_folder('Settings', build_url(action='settings'))
     finish('videos')
 
@@ -548,6 +556,10 @@ def router(paramstring):
         xbmcgui.Dialog().notification('Stream Hub', 'Removed from My List',
                                       xbmcgui.NOTIFICATION_INFO, 2500)
         xbmc.executebuiltin('Container.Refresh')
+    elif action == 'update_check':
+        import updater
+        updater.check_for_update(force=True, notify_if_current=True)
+        finish()
     elif action == 'settings':
         ADDON.openSettings()
         finish()
