@@ -3,7 +3,7 @@
 Stream Hub — All My Services (plugin.video.camstreamhub)
 
 One Netflix-style home screen for Cam's own subscriptions:
-Crave, Netflix, Paramount+, Disney+ and Prime Video (Canada).
+Netflix, Paramount+, Disney+ and Prime Video (Canada).
 
 How it works (and why):
   * None of these services offer a public API, and all use Widevine DRM.
@@ -44,15 +44,6 @@ CACHE_TTL = 6 * 60 * 60
 # TMDB watch-provider IDs (Canada). Services split into tiers over time,
 # so each entry lists every known variant ID for that service.
 SERVICES = {
-    'crave': {
-        'name': 'Crave',
-        'provider_ids': [230],
-        'kodi_addons': [],  # no known Kodi add-on; official app is the route
-        'android_packages': ['ca.bellmedia.cravetv'],
-        'install_hint': 'Install the official Crave app from your device app store, '
-                        'sign in there, then open it from here.',
-        'web': 'https://www.crave.ca',
-    },
     'netflix': {
         'name': 'Netflix',
         'provider_ids': [8],
@@ -93,7 +84,7 @@ SERVICES = {
         'web': 'https://www.primevideo.com',
     },
 }
-SERVICE_ORDER = ['crave', 'netflix', 'paramount', 'disney', 'prime']
+SERVICE_ORDER = ['netflix', 'paramount', 'disney', 'prime']
 
 
 # ---------------------------------------------------------------- helpers
@@ -336,7 +327,7 @@ def view_root():
                    'Two minutes, once. The service launchers below work without it.')
     else:
         add_folder('[B]Search all my services[/B]', build_url(action='search'),
-                   'One search across Crave, Netflix, Paramount+, Disney+ and Prime Video.')
+                   'One search across Netflix, Paramount+, Disney+ and Prime Video.')
         add_folder('Popular Movies on My Services',
                    build_url(action='row', kind='popular_movies'))
         add_folder('Popular TV on My Services',
@@ -347,7 +338,7 @@ def view_root():
         svc = SERVICES[key]
         installed = any(has_kodi_addon(a) for a in svc['kodi_addons'])
         status = 'Kodi add-on ready' if installed else (
-            'opens official app' if key == 'crave' else 'tap to set up / open')
+            'tap to set up / open')
         add_folder('%s  [COLOR grey](%s)[/COLOR]' % (svc['name'], status),
                    build_url(action='service', service=key),
                    'Browse %s titles and open %s.' % (svc['name'], svc['name']))
@@ -363,7 +354,7 @@ def view_setup():
         '3. Paste the API Key (v3 auth) into Stream Hub Settings > '
         'Poster rows & search.\n\n'
         'That unlocks Netflix-style poster rows and Canadian availability '
-        'badges for your five services. No streaming passwords are ever '
+        'badges for your four services. No streaming passwords are ever '
         'entered here — sign-in stays in each service\'s own app/add-on.')
     ADDON.openSettings()
     finish()
@@ -409,7 +400,7 @@ def view_row(kind, service_key=None):
 
 
 def view_search():
-    query = xbmcgui.Dialog().input('Search Crave, Netflix, Paramount+, Disney+, Prime Video')
+    query = xbmcgui.Dialog().input('Search Netflix, Paramount+, Disney+, Prime Video')
     if not query:
         finish()
         return
@@ -434,7 +425,7 @@ def view_search():
         add_title_item(entry, badge=badge)
         shown += 1
     if not shown:
-        add_folder('Not on your five services in %s (per TMDB) — try another title'
+        add_folder('Not on your four services in %s (per TMDB) — try another title'
                    % region(), build_url(action='search'))
     finish('videos')
 

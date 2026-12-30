@@ -3,7 +3,6 @@
   <section id="streamhub">
     <category id="services" label="My services">
       <group id="services_group" label="Show these services">
-        <setting id="show_crave" type="boolean" label="Crave" default="true"/>
         <setting id="show_netflix" type="boolean" label="Netflix" default="true"/>
         <setting id="show_paramount" type="boolean" label="Paramount+" default="true"/>
         <setting id="show_disney" type="boolean" label="Disney+" default="true"/>

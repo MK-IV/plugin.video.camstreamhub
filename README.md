@@ -1,7 +1,7 @@
-# Stream Hub — All My Services (Kodi add-on v0.1.0)
+# Stream Hub — All My Services (Kodi add-on v0.2.0)
 
-One Netflix-style home screen for your own subscriptions: **Crave, Netflix,
-Paramount+, Disney+ and Prime Video** (Canada).
+One Netflix-style home screen for your own subscriptions: **Netflix, Paramount+,
+Disney+ and Prime Video** (Canada).
 
 ## The honest bit first
 
@@ -11,7 +11,7 @@ player. What Stream Hub does instead — the same approach as aggregators like
 Whitelodge — is:
 
 - **One home screen** with poster rows (Popular Movies / Popular TV across
-  your five services, plus per-service rows)
+  your four services, plus per-service rows)
 - **One search** that tells you which of *your* services has a title in Canada
 - **My List + Continue Watching** stored locally on the Kodi device
 - **One-tap handoff**: tapping Watch opens that service's own Kodi add-on
@@ -23,7 +23,7 @@ Stream Hub never asks for, sees, or stores any streaming password.
 
 1. In Kodi: **Settings → System → Add-ons → Unknown sources = ON**
 2. **Add-ons → Install from zip file** → pick
-   `plugin.video.camstreamhub-0.1.0.zip`
+   `plugin.video.camstreamhub-0.2.0.zip`
 3. Open **Video add-ons → Stream Hub — All My Services**
 
 ## One-time setup for poster rows + unified search (2 minutes)
@@ -43,18 +43,19 @@ just don't get poster rows or availability badges.
 
 | Service | Kodi add-on it looks for | Fallback |
 |---|---|---|
-| Crave | — (none exists) | Official Crave app (`ca.bellmedia.cravetv`) on Android TV / Fire TV |
 | Netflix | `plugin.video.netflix` (CastagnaIT repo) | Official Netflix app. ⚠️ The Kodi Netflix add-on is community-made; its own project warns development is suspended and playback is limited to SD on some Linux/Android devices. On Android TV the official app is the reliable route — turn on "Prefer the Android TV app" in Stream Hub settings. |
 | Paramount+ | `slyguy.paramount.plus` (SlyGuy repo, k.slyguy.xyz) | Official Paramount+ app |
 | Disney+ | `slyguy.disney.plus` (SlyGuy repo, k.slyguy.xyz) | Official Disney+ app |
 | Prime Video | `plugin.video.amazon-test` / Amazon VOD (Sandmann79 repo) | Official Prime Video app |
+
+These four playback add-ons are declared as **optional dependencies** in `addon.xml`: if their repositories are already installed in Kodi, Kodi pulls them in automatically; if not, Stream Hub still installs and falls back to the official apps. They are not hard dependencies on purpose — hard dependencies from third-party repos would make Stream Hub refuse to install until every repo was added first.
 
 Sign in inside each of those once; Stream Hub just opens the right door.
 Your Netflix/Disney+/Prime may be billed through TELUS Stream+ — that
 doesn't matter, you sign in with the same accounts. Paramount+ Basic with
 Ads is included in the Canadian availability matching.
 
-## Known limits of v0.1.0
+## Known limits of v0.2.0
 
 - Tapping Watch opens the service; you search the title there. Deep-linking
   straight to a title inside each third-party add-on needs per-add-on URL
@@ -62,8 +63,6 @@ Ads is included in the Canadian availability matching.
   playback add-ons/apps you actually install.
 - Availability badges are TMDB/JustWatch data for Canada: very good, not
   gospel. A title can leave a service before the data updates.
-- Crave only works where the official Crave app exists (Android TV, Fire TV,
-  smart TV, etc.). On a plain Linux/Windows Kodi box there's no Crave route.
 
 ## Tell Muse next
 

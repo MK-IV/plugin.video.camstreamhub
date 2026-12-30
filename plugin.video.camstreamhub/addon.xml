@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.camstreamhub" name="Stream Hub — All My Services" version="0.1.0" provider-name="Cam">
+<addon id="plugin.video.camstreamhub" name="Stream Hub — All My Services" version="0.2.0" provider-name="Cam">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
+    <!-- Playback add-ons are OPTIONAL dependencies: Kodi auto-installs them
+         if their repositories (CastagnaIT / SlyGuy / Sandmann79) are present,
+         but Stream Hub still installs and runs without them (official
+         Android apps are the fallback). -->
+    <import addon="plugin.video.netflix" version="1.0.0" optional="true"/>
+    <import addon="slyguy.disney.plus" version="0.1.0" optional="true"/>
+    <import addon="slyguy.paramount.plus" version="0.1.0" optional="true"/>
+    <import addon="plugin.video.amazon-test" version="0.1.0" optional="true"/>
+    <import addon="inputstream.adaptive" version="1.0.0" optional="true"/>
   </requires>
   <extension point="xbmc.python.pluginsource" library="main.py">
     <provides>video</provides>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Crave, Netflix, Paramount+, Disney+ and Prime Video in one Netflix-style hub</summary>
-    <description lang="en_GB">One home screen for your own subscriptions: unified search and poster rows for Crave, Netflix, Paramount+, Disney+ and Prime Video (Canada), a local My List and Continue Watching row, and one-tap handoff to each service's own Kodi add-on or Android TV app for sign-in and DRM playback. This add-on never asks for or stores your streaming passwords. Optional free TMDB API key enables the poster rows and Canadian availability badges.</description>
+    <summary lang="en_GB">Netflix, Paramount+, Disney+ and Prime Video in one Netflix-style hub</summary>
+    <description lang="en_GB">One home screen for your own subscriptions: unified search and poster rows for Netflix, Paramount+, Disney+ and Prime Video (Canada), a local My List and Continue Watching row, and one-tap handoff to each service's own Kodi add-on or Android TV app for sign-in and DRM playback. This add-on never asks for or stores your streaming passwords. Optional free TMDB API key enables the poster rows and Canadian availability badges.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
     </assets>
-    <news>0.1.0 — First release: unified hub, TMDB discovery rows (CA), My List, Continue Watching, service handoff.</news>
+    <news>0.2.0 — Crave removed at Cam's request; playback add-ons are optional dependencies. 0.1.1 — Playback add-ons declared as optional dependencies. 0.1.0 — First release: unified hub, TMDB discovery rows (CA), My List, Continue Watching, service handoff.</news>
   </extension>
 </addon>
