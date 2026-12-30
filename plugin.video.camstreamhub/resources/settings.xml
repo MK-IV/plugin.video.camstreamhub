@@ -1,22 +1,54 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<settings version="2">
+<settings version="1">
   <section id="streamhub">
     <category id="services" label="My services">
       <group id="services_group" label="Show these services">
-        <setting id="show_netflix" type="boolean" label="Netflix" default="true"/>
-        <setting id="show_paramount" type="boolean" label="Paramount+" default="true"/>
-        <setting id="show_disney" type="boolean" label="Disney+" default="true"/>
-        <setting id="show_prime" type="boolean" label="Prime Video" default="true"/>
+        <setting id="show_netflix" type="boolean" label="Netflix">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="show_paramount" type="boolean" label="Paramount+">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="show_disney" type="boolean" label="Disney+">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="show_prime" type="boolean" label="Prime Video">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
       </group>
       <group id="playback_group" label="Playback handoff">
-        <setting id="auto_update_check" type="boolean" label="Check GitHub for updates (prompt if newer)" default="true"/>
-        <setting id="prefer_android_app" type="boolean" label="Prefer the Android TV app over the Kodi add-on (Android only)" default="false"/>
+        <setting id="prefer_android_app" type="boolean" label="Prefer the Android TV app over the Kodi add-on (Android only)">
+          <level>0</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="auto_update_check" type="boolean" label="Check GitHub for updates (prompt if newer)">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
       </group>
     </category>
-    <category id="discovery" label="Poster rows &amp; search">
+    <category id="discovery" label="Poster rows and search">
       <group id="tmdb_group" label="TMDB (free)">
-        <setting id="tmdb_api_key" type="string" label="TMDB API key (free from themoviedb.org/settings/api)" default=""/>
-        <setting id="watch_region" type="string" label="Watch region (country code)" default="CA"/>
+        <setting id="tmdb_api_key" type="string" label="TMDB API key (free from themoviedb.org/settings/api)">
+          <level>0</level>
+          <default></default>
+          <control type="edit" format="string"/>
+        </setting>
+        <setting id="watch_region" type="string" label="Watch region (country code)">
+          <level>0</level>
+          <default>CA</default>
+          <control type="edit" format="string"/>
+        </setting>
       </group>
     </category>
   </section>

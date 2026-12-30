@@ -314,10 +314,15 @@ def open_service(service_key):
         return
     if try_android():
         return
-    xbmcgui.Dialog().ok(
-        svc['name'] + ' is not set up on this device yet',
-        svc['install_hint'] + '\n\nSign in inside that app/add-on — Stream Hub '
-        'never asks for your password.\nWeb: ' + svc['web'])
+    if xbmcgui.Dialog().yesno(
+            svc['name'] + ' is not set up on this device yet',
+            svc['install_hint'] + '\n\nInstall it now? Stream Hub downloads '
+            'the repository and Kodi confirms the add-on install. Sign-in '
+            'stays inside ' + svc['name'] + ' — Stream Hub never asks for '
+            'your password.',
+            yeslabel='Install now', nolabel='Later'):
+        import setup as hub_setup
+        hub_setup.install_services([service_key])
 
 
 # ------------------------------------------------------------------ views
@@ -328,6 +333,17 @@ def view_root():
     except Exception as exc:
         log('update check skipped: %s' % exc)
     keys = enabled_services()
+    try:
+        import setup as hub_setup
+        missing = hub_setup.missing_services(keys)
+    except Exception:
+        missing = []
+    if missing:
+        add_folder('[B]Install playback add-ons (%s)[/B]'
+                   % ', '.join(SERVICES[k]['name'] for k in missing),
+                   build_url(action='install_deps'),
+                   'One tap: downloads the CastagnaIT / SlyGuy / Sandmann79 '
+                   'repositories and installs each service add-on.')
     if not tmdb_key():
         add_folder('[B]Set up poster rows & unified search (free TMDB key)[/B]',
                    build_url(action='setup'),
@@ -349,6 +365,10 @@ def view_root():
         add_folder('%s  [COLOR grey](%s)[/COLOR]' % (svc['name'], status),
                    build_url(action='service', service=key),
                    'Browse %s titles and open %s.' % (svc['name'], svc['name']))
+    add_folder('Install / repair playback add-ons',
+               build_url(action='install_deps'),
+               'Netflix, Disney+, Paramount+ and Prime Video add-ons, '
+               'from their own repositories.')
     add_folder('Check for updates', build_url(action='update_check'))
     add_folder('Settings', build_url(action='settings'))
     finish('videos')
@@ -556,6 +576,11 @@ def router(paramstring):
         xbmcgui.Dialog().notification('Stream Hub', 'Removed from My List',
                                       xbmcgui.NOTIFICATION_INFO, 2500)
         xbmc.executebuiltin('Container.Refresh')
+    elif action == 'install_deps':
+        import setup as hub_setup
+        hub_setup.install_services(enabled_services())
+        xbmc.executebuiltin('Container.Refresh')
+        finish()
     elif action == 'update_check':
         import updater
         updater.check_for_update(force=True, notify_if_current=True)

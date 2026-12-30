@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.camstreamhub" name="Stream Hub — All My Services" version="0.3.0" provider-name="Cam">
+<addon id="plugin.video.camstreamhub" name="Stream Hub — All My Services" version="0.4.0" provider-name="Cam">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <!-- Playback add-ons are OPTIONAL dependencies: Kodi auto-installs them
@@ -25,6 +25,6 @@
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
     </assets>
-    <news>0.3.0 — GitHub auto-update check with install prompt. 0.2.0 — Crave removed at Cam's request; playback add-ons are optional dependencies. 0.1.1 — Playback add-ons declared as optional dependencies. 0.1.0 — First release: unified hub, TMDB discovery rows (CA), My List, Continue Watching, service handoff.</news>
+    <news>0.4.0 — Fixed Settings page (proper Kodi settings format); one-tap Install playback add-ons setup (CastagnaIT/SlyGuy/Sandmann79 repositories + service add-ons). 0.3.0 — GitHub auto-update check with install prompt. 0.2.0 — Crave removed at Cam's request; playback add-ons are optional dependencies. 0.1.1 — Playback add-ons declared as optional dependencies. 0.1.0 — First release: unified hub, TMDB discovery rows (CA), My List, Continue Watching, service handoff.</news>
   </extension>
 </addon>
