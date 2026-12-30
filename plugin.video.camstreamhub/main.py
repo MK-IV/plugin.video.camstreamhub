@@ -359,16 +359,16 @@ def view_root():
     add_folder('Continue Watching', build_url(action='history'))
     for key in keys:
         svc = SERVICES[key]
-        installed = any(has_kodi_addon(a) for a in svc['kodi_addons'])
+        try:
+            import setup as hub_setup
+            installed = any(hub_setup.has_addon(a) for a in svc['kodi_addons'])
+        except Exception:
+            installed = any(has_kodi_addon(a) for a in svc['kodi_addons'])
         status = 'Kodi add-on ready' if installed else (
             'tap to set up / open')
         add_folder('%s  [COLOR grey](%s)[/COLOR]' % (svc['name'], status),
                    build_url(action='service', service=key),
                    'Browse %s titles and open %s.' % (svc['name'], svc['name']))
-    add_folder('Install / repair playback add-ons',
-               build_url(action='install_deps'),
-               'Netflix, Disney+, Paramount+ and Prime Video add-ons, '
-               'from their own repositories.')
     add_folder('Check for updates', build_url(action='update_check'))
     add_folder('Settings', build_url(action='settings'))
     finish('videos')
@@ -579,7 +579,9 @@ def router(paramstring):
     elif action == 'install_deps':
         import setup as hub_setup
         hub_setup.install_services(enabled_services())
-        xbmc.executebuiltin('Container.Refresh')
+        # Do NOT Container.Refresh here: refreshing re-runs this very
+        # action URL, which looped the installer. Going back re-renders
+        # the home screen, where the install item is now hidden.
         finish()
     elif action == 'update_check':
         import updater

@@ -54,6 +54,15 @@ def log(msg):
 
 
 def has_addon(addon_id):
+    # JSON-RPC is authoritative; the System.HasAddon condition can lag
+    # behind a just-finished install, which caused an install loop.
+    resp = _jsonrpc('Addons.GetAddonDetails',
+                    {'addonid': addon_id, 'properties': ['enabled']})
+    details = (resp.get('result') or {}).get('addon') or {}
+    if details:
+        return bool(details.get('enabled', True))
+    if 'error' in resp:
+        return False
     return xbmc.getCondVisibility('System.HasAddon(%s)' % addon_id)
 
 
@@ -133,18 +142,19 @@ def install_services(service_keys):
     todo = missing_services(service_keys)
     dialog = xbmcgui.Dialog()
     if not todo:
-        dialog.ok('Stream Hub',
-                  'All playback add-ons for your services are already '
-                  'installed. Open a service and sign in there.')
+        # Quietly do nothing: this path used to pop a dialog every time
+        # the home screen refreshed, which read as notification spam.
+        log('all playback add-ons already installed; nothing to do')
         return
     names = ', '.join(TARGETS[k][0] for k in todo)
     if not dialog.yesno(
             'Install playback add-ons?',
             'Stream Hub will download the official community repositories '
             'and install the playback add-ons for: %s.\n\n'
-            'Kodi will ask you to confirm each add-on install. Sign-in '
-            'happens inside each service add-on afterwards — Stream Hub '
-            'never sees your passwords.' % names,
+            'This is the only confirmation — all of them install after '
+            'you tap Install. Sign-in happens inside each service '
+            'add-on afterwards; Stream Hub never sees your passwords.'
+            % names,
             yeslabel='Install', nolabel='Not now'):
         return
 
@@ -172,8 +182,10 @@ def install_services(service_keys):
             continue
         if has_addon(addon_id):
             continue
-        # Kodi shows its own install confirmation + dependency list.
-        xbmc.executebuiltin('InstallAddon(%s)' % addon_id)
+        # Silent install: the user already confirmed once above, so
+        # suppress Kodi's per-add-on confirmation dialogs.
+        _jsonrpc('Addons.InstallAddon',
+                 {'addonid': addon_id, 'prompt': False})
         # Give the install dialog time to finish before the next one.
         for _ in range(60):
             xbmc.sleep(1000)
